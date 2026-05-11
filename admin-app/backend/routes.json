@@ -1,0 +1,200 @@
+﻿[
+  {
+    "path": "/api/v1/openapi.json",
+    "methods": [
+      "HEAD",
+      "GET"
+    ],
+    "name": "openapi"
+  },
+  {
+    "path": "/docs",
+    "methods": [
+      "HEAD",
+      "GET"
+    ],
+    "name": "swagger_ui_html"
+  },
+  {
+    "path": "/docs/oauth2-redirect",
+    "methods": [
+      "HEAD",
+      "GET"
+    ],
+    "name": "swagger_ui_redirect"
+  },
+  {
+    "path": "/redoc",
+    "methods": [
+      "HEAD",
+      "GET"
+    ],
+    "name": "redoc_html"
+  },
+  {
+    "path": "/uploads",
+    "methods": null,
+    "name": "uploads"
+  },
+  {
+    "path": "/api/v1/auth/register",
+    "methods": [
+      "POST"
+    ],
+    "name": "register"
+  },
+  {
+    "path": "/api/v1/auth/token",
+    "methods": [
+      "POST"
+    ],
+    "name": "login"
+  },
+  {
+    "path": "/api/v1/auth/login",
+    "methods": [
+      "POST"
+    ],
+    "name": "login"
+  },
+  {
+    "path": "/api/v1/auth/google",
+    "methods": [
+      "POST"
+    ],
+    "name": "google_login"
+  },
+  {
+    "path": "/api/v1/auth/me",
+    "methods": [
+      "GET"
+    ],
+    "name": "get_me"
+  },
+  {
+    "path": "/api/v1/admin/stats",
+    "methods": [
+      "GET"
+    ],
+    "name": "get_stats"
+  },
+  {
+    "path": "/api/v1/admin/orders",
+    "methods": [
+      "GET"
+    ],
+    "name": "get_all_orders"
+  },
+  {
+    "path": "/api/v1/admin/orders/{order_id}/status",
+    "methods": [
+      "PATCH"
+    ],
+    "name": "update_order_status"
+  },
+  {
+    "path": "/api/v1/admin/categories",
+    "methods": [
+      "GET"
+    ],
+    "name": "get_categories"
+  },
+  {
+    "path": "/api/v1/admin/categories",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_category"
+  },
+  {
+    "path": "/api/v1/admin/categories/{category_id}",
+    "methods": [
+      "PUT"
+    ],
+    "name": "update_category"
+  },
+  {
+    "path": "/api/v1/admin/categories/{category_id}",
+    "methods": [
+      "DELETE"
+    ],
+    "name": "delete_category"
+  },
+  {
+    "path": "/api/v1/admin/products",
+    "methods": [
+      "GET"
+    ],
+    "name": "get_frames"
+  },
+  {
+    "path": "/api/v1/admin/products",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_frame"
+  },
+  {
+    "path": "/api/v1/admin/products/{frame_id}",
+    "methods": [
+      "PUT"
+    ],
+    "name": "update_frame"
+  },
+  {
+    "path": "/api/v1/admin/products/{frame_id}",
+    "methods": [
+      "DELETE"
+    ],
+    "name": "delete_frame"
+  },
+  {
+    "path": "/api/v1/admin/zones",
+    "methods": [
+      "GET"
+    ],
+    "name": "get_zones"
+  },
+  {
+    "path": "/api/v1/admin/zones",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_zone"
+  },
+  {
+    "path": "/api/v1/admin/clients",
+    "methods": [
+      "GET"
+    ],
+    "name": "get_clients"
+  },
+  {
+    "path": "/api/v1/admin/clients/{client_id}",
+    "methods": [
+      "DELETE"
+    ],
+    "name": "delete_client"
+  },
+  {
+    "path": "/api/v1/admin/clients/{client_id}/moderate",
+    "methods": [
+      "PATCH"
+    ],
+    "name": "moderate_client"
+  },
+  {
+    "path": "/api/v1/admin/orders/{order_id}/pdf",
+    "methods": [
+      "GET"
+    ],
+    "name": "get_order_pdf"
+  },
+  {
+    "path": "/",
+    "methods": [
+      "GET"
+    ],
+    "name": "health_check"
+  }
+]

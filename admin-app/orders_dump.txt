@@ -1,0 +1,12 @@
+Dump at 2026-04-06 09:51:59.074532
+
+Checking: C:\xampp\htdocs\Dossier Admin\custom-frame\react-version\custom_frame.db
+Tables: ['user', 'pricerule', 'product', 'deliveryzone', 'project', 'projectphoto', 'order', 'orderitem', 'category', 'clientphoto', 'payment', 'notification', 'frame', 'frameimage', 'review', 'promocode', 'sitesettings', 'users', 'products', 'shipping_zones', 'otp_codes', 'product_models', 'delivery_persons', 'projects', 'orders', 'payments']
+Table 'orders' has 0 rows
+Table 'order' has 1 rows
+  Columns: ['created_at', 'status', 'total_amount', 'payment_method', 'delivery_zone', 'delivery_fee', 'id', 'user_id', 'project_id', 'payment_status']
+    (1, '2026-02-25 12:04:42.905422', 'processing')
+
+Checking: C:\xampp\htdocs\Dossier Admin\custom-frame\react-version\backend\custom_frame.db
+Tables: ['user', 'category', 'promotion', 'sitesettings', 'frame', 'notification', 'order', 'review', 'project', 'orderitem', 'payment', 'projectitem']
+Table 'order' has 0 rows

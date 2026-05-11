@@ -1,0 +1,70 @@
+INFO:app.api.v1.api_router:All modules imported successfully
+INFO:app.api.v1.api_router:Registered routes:
+INFO:app.api.v1.api_router:{'POST'} /auth/register
+INFO:app.api.v1.api_router:{'POST'} /auth/token
+INFO:app.api.v1.api_router:{'POST'} /auth/login
+INFO:app.api.v1.api_router:{'POST'} /auth/refresh
+INFO:app.api.v1.api_router:{'POST'} /auth/google
+INFO:app.api.v1.api_router:{'GET'} /auth/notifications
+INFO:app.api.v1.api_router:{'GET'} /auth/me
+INFO:app.api.v1.api_router:{'GET'} /client/categories
+INFO:app.api.v1.api_router:{'GET'} /client/categories/{category_id}
+INFO:app.api.v1.api_router:{'POST'} /client/categories
+INFO:app.api.v1.api_router:{'PUT'} /client/categories/{category_id}
+INFO:app.api.v1.api_router:{'DELETE'} /client/categories/{category_id}
+INFO:app.api.v1.api_router:{'GET'} /client/products
+INFO:app.api.v1.api_router:{'GET'} /client/products/{frame_id}
+INFO:app.api.v1.api_router:{'POST'} /client/products
+INFO:app.api.v1.api_router:{'PUT'} /client/products/{frame_id}
+INFO:app.api.v1.api_router:{'DELETE'} /client/products/{frame_id}
+INFO:app.api.v1.api_router:{'POST'} /client/products/{frame_id}/images
+INFO:app.api.v1.api_router:{'POST'} /client/orders/
+INFO:app.api.v1.api_router:{'GET'} /client/orders/my-orders
+INFO:app.api.v1.api_router:{'POST'} /client/projects
+INFO:app.api.v1.api_router:{'GET'} /client/projects
+INFO:app.api.v1.api_router:{'DELETE'} /client/projects/{project_id}
+INFO:app.api.v1.api_router:{'POST'} /client/projects/{project_id}/photos
+INFO:app.api.v1.api_router:{'POST'} /client/upload/upload
+INFO:app.api.v1.api_router:{'GET'} /admin/stats
+INFO:app.api.v1.api_router:{'GET'} /admin/orders
+INFO:app.api.v1.api_router:{'PATCH'} /admin/orders/{order_id}/status
+INFO:app.api.v1.api_router:{'POST'} /admin/promos
+INFO:app.api.v1.api_router:{'GET'} /admin/promos
+INFO:app.api.v1.api_router:{'GET'} /admin/clients
+INFO:app.api.v1.api_router:{'PATCH'} /admin/clients/{client_id}/moderate
+INFO:app.api.v1.api_router:{'GET'} /admin/export/orders
+INFO:app.api.v1.api_router:{'GET'} /admin/export/clients
+INFO:     Started server process [22012]
+INFO:     Waiting for application startup.
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("user")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("category")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("frame")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("frameimage")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("promocode")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("order")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("orderitem")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("clientphoto")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("project")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("projectphoto")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("payment")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("review")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("sitesettings")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("notification")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)

@@ -1,0 +1,45 @@
+{'HEAD', 'GET'} /api/v1/openapi.json
+{'HEAD', 'GET'} /docs
+{'HEAD', 'GET'} /docs/oauth2-redirect
+{'HEAD', 'GET'} /redoc
+N/A /uploads
+{'POST'} /api/v1/auth/register
+{'POST'} /api/v1/auth/token
+{'POST'} /api/v1/auth/login
+{'POST'} /api/v1/auth/refresh
+{'POST'} /api/v1/auth/google
+{'GET'} /api/v1/auth/notifications
+{'GET'} /api/v1/auth/me
+{'GET'} /api/v1/client/categories/test
+{'GET'} /api/v1/client/categories
+{'GET'} /api/v1/client/categories/{category_id}
+{'POST'} /api/v1/client/categories
+{'PUT'} /api/v1/client/categories/{category_id}
+{'DELETE'} /api/v1/client/categories/{category_id}
+{'GET'} /api/v1/client/products
+{'GET'} /api/v1/client/products/{frame_id}
+{'POST'} /api/v1/client/products
+{'PUT'} /api/v1/client/products/{frame_id}
+{'DELETE'} /api/v1/client/products/{frame_id}
+{'POST'} /api/v1/client/products/{frame_id}/images
+{'POST'} /api/v1/client/orders/
+{'GET'} /api/v1/client/orders/my-orders
+{'GET'} /api/v1/client/orders/summary
+{'PATCH'} /api/v1/client/orders/{order_id}/cancel
+{'POST'} /api/v1/client/projects
+{'GET'} /api/v1/client/projects
+{'GET'} /api/v1/client/projects/{project_id}
+{'DELETE'} /api/v1/client/projects/{project_id}
+{'POST'} /api/v1/client/projects/{project_id}/photos
+{'POST'} /api/v1/client/upload/upload
+{'GET'} /api/v1/admin/stats
+{'GET'} /api/v1/admin/orders
+{'PATCH'} /api/v1/admin/orders/{order_id}/status
+{'PATCH'} /api/v1/admin/orders/{order_id}/confirm-payment
+{'POST'} /api/v1/admin/promos
+{'GET'} /api/v1/admin/promos
+{'GET'} /api/v1/admin/clients
+{'PATCH'} /api/v1/admin/clients/{client_id}/moderate
+{'GET'} /api/v1/admin/export/orders
+{'GET'} /api/v1/admin/export/clients
+{'GET'} /api/v1/test

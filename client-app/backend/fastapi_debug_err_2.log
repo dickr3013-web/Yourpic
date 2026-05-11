@@ -1,0 +1,864 @@
+INFO:app.api.v1.api_router:All modules imported successfully
+INFO:app.api.v1.api_router:Registered routes:
+INFO:app.api.v1.api_router:{'POST'} /auth/register
+INFO:app.api.v1.api_router:{'POST'} /auth/token
+INFO:app.api.v1.api_router:{'POST'} /auth/login
+INFO:app.api.v1.api_router:{'POST'} /auth/refresh
+INFO:app.api.v1.api_router:{'POST'} /auth/google
+INFO:app.api.v1.api_router:{'GET'} /auth/notifications
+INFO:app.api.v1.api_router:{'GET'} /auth/me
+INFO:app.api.v1.api_router:{'GET'} /client/categories
+INFO:app.api.v1.api_router:{'GET'} /client/categories/{category_id}
+INFO:app.api.v1.api_router:{'POST'} /client/categories
+INFO:app.api.v1.api_router:{'PUT'} /client/categories/{category_id}
+INFO:app.api.v1.api_router:{'DELETE'} /client/categories/{category_id}
+INFO:app.api.v1.api_router:{'GET'} /client/products
+INFO:app.api.v1.api_router:{'GET'} /client/products/{frame_id}
+INFO:app.api.v1.api_router:{'POST'} /client/products
+INFO:app.api.v1.api_router:{'PUT'} /client/products/{frame_id}
+INFO:app.api.v1.api_router:{'DELETE'} /client/products/{frame_id}
+INFO:app.api.v1.api_router:{'POST'} /client/products/{frame_id}/images
+INFO:app.api.v1.api_router:{'POST'} /client/orders/
+INFO:app.api.v1.api_router:{'GET'} /client/orders/my-orders
+INFO:app.api.v1.api_router:{'POST'} /client/projects
+INFO:app.api.v1.api_router:{'GET'} /client/projects
+INFO:app.api.v1.api_router:{'DELETE'} /client/projects/{project_id}
+INFO:app.api.v1.api_router:{'POST'} /client/projects/{project_id}/photos
+INFO:app.api.v1.api_router:{'POST'} /client/upload/upload
+INFO:app.api.v1.api_router:{'GET'} /admin/stats
+INFO:app.api.v1.api_router:{'GET'} /admin/orders
+INFO:app.api.v1.api_router:{'PATCH'} /admin/orders/{order_id}/status
+INFO:app.api.v1.api_router:{'POST'} /admin/promos
+INFO:app.api.v1.api_router:{'GET'} /admin/promos
+INFO:app.api.v1.api_router:{'GET'} /admin/clients
+INFO:app.api.v1.api_router:{'PATCH'} /admin/clients/{client_id}/moderate
+INFO:app.api.v1.api_router:{'GET'} /admin/export/orders
+INFO:app.api.v1.api_router:{'GET'} /admin/export/clients
+INFO:     Started server process [25104]
+INFO:     Waiting for application startup.
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("user")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("category")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("frame")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("frameimage")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("promocode")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("order")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("orderitem")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("clientphoto")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("project")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("projectphoto")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("payment")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("review")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("sitesettings")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("notification")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[generated in 0.00370s] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 0.05059s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+INFO:sqlalchemy.engine.Engine:[generated in 0.00180s] (1,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[generated in 0.00141s] (1,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 0.01075s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 1721s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 1722s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1723s ago] (1,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 1723s ago] (1,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 1723s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email, user.full_name, user.phone_number, user.unique_code, user.is_active, user.is_superuser, user.role, user.created_at, user.id, user.hashed_password 
+FROM user 
+WHERE user.email = ? OR user.unique_code = ?
+INFO:sqlalchemy.engine.Engine:[generated in 0.00164s] ('marietiakou1@gmail.com', 'marietiakou1@gmail.com')
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 1731s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 1731s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1733s ago] (1,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 1733s ago] (1,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 1733s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[generated in 0.00156s] (5,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[generated in 0.00155s] (5, 1, 'Bois Chêne - 25/03/2026', '{}', 'draft', '2026-03-25 14:07:45.682626')
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[generated in 0.00779s] (2,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+INFO:sqlalchemy.engine.Engine:[generated in 0.00406s] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 15.02s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 56.48s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:[cached since 3857s ago] ()
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 2121s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 3857s ago] ()
+INFO:sqlalchemy.engine.Engine:[cached since 2121s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 3857s ago] (2,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 3857s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 2124s ago] (5,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 2124s ago] (5, 2, 'Noir Mat - 25/03/2026', '{}', 'draft', '2026-03-25 14:43:09.962511')
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 2124s ago] (3,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+INFO:sqlalchemy.engine.Engine:[cached since 2124s ago] (3,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 2135s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 4615s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 4615s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 2879s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 2879s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4616s ago] (3,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 4616s ago] (3,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 2884s ago] (5,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 2884s ago] (5, 3, 'Trio Familial - 25/03/2026', '{}', 'draft', '2026-03-25 14:55:49.319087')
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 2884s ago] (4,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+INFO:sqlalchemy.engine.Engine:[cached since 2884s ago] (4,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 2895s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email, user.full_name, user.phone_number, user.unique_code, user.is_active, user.is_superuser, user.role, user.created_at, user.id, user.hashed_password 
+FROM user 
+WHERE user.email = ?
+INFO:sqlalchemy.engine.Engine:[generated in 0.00143s] ('test_oaiiy@example.com',)
+INFO:sqlalchemy.engine.Engine:INSERT INTO user (email, full_name, phone_number, unique_code, is_active, is_superuser, role, created_at, hashed_password) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[generated in 0.00241s] ('test_oaiiy@example.com', 'Test User', '12345678', 'MDE2P6', 1, 0, 'client', '2026-03-25 15:01:32.622963', '$2b$10$I7y1N/qK/N7gW4EaovdIEOTh8AkZ9cU/RRuV9I/ARZVwZ9EHLg6ZG')
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email, user.full_name, user.phone_number, user.unique_code, user.is_active, user.is_superuser, user.role, user.created_at, user.id, user.hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[generated in 0.00211s] (8,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email, user.full_name, user.phone_number, user.unique_code, user.is_active, user.is_superuser, user.role, user.created_at, user.id, user.hashed_password 
+FROM user 
+WHERE user.email = ? OR user.unique_code = ?
+INFO:sqlalchemy.engine.Engine:[cached since 3232s ago] ('test_oaiiy@example.com', 'test_oaiiy@example.com')
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 3227s ago] (8,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 3227s ago] (8, 1, 'Test Project', '{"test": true}', 'draft', '2026-03-25 15:01:32.815648')
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 3227s ago] (5,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+INFO:sqlalchemy.engine.Engine:[cached since 3227s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 3227s ago] (8,)
+INFO:sqlalchemy.engine.Engine:SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[generated in 0.00115s] (5,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+INFO:sqlalchemy.engine.Engine:[generated in 0.00120s] (5,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[generated in 0.00113s] (5, 'uploads\\acd83c3f-38af-4386-9b25-db5c2f31ef08.webp', 0)
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+INFO:sqlalchemy.engine.Engine:[generated in 0.00152s] (1,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 5426s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 5426s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 3690s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 3690s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 5429s ago] (4,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email, user.full_name, user.phone_number, user.unique_code, user.is_active, user.is_superuser, user.role, user.created_at, user.id, user.hashed_password 
+FROM user 
+WHERE user.email = ? OR user.unique_code = ?
+INFO:sqlalchemy.engine.Engine:[cached since 3712s ago] ('marietiakou1@gmail.com', 'marietiakou1@gmail.com')
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 5443s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 5444s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 5445s ago] (2,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 5445s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 3711s ago] (5,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 3711s ago] (5, 2, 'Noir Mat - 25/03/2026', '{}', 'draft', '2026-03-25 15:09:36.892875')
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 3711s ago] (6,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+INFO:sqlalchemy.engine.Engine:[cached since 3711s ago] (6,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 3726s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 6300s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4565s ago] (5,)
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 6301s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4565s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 6301s ago] (2,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 6301s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4568s ago] (5,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 4568s ago] (5, 2, 'Noir Mat - 25/03/2026', '{}', 'draft', '2026-03-25 15:23:53.460350')
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4568s ago] (7,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+INFO:sqlalchemy.engine.Engine:[cached since 4568s ago] (7,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4579s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 6558s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 6558s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4822s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4822s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 6561s ago] (2,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 6561s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4827s ago] (5,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 4827s ago] (5, 2, 'Noir Mat - 25/03/2026', '{}', 'draft', '2026-03-25 15:28:12.998551')
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4827s ago] (8,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+INFO:sqlalchemy.engine.Engine:[cached since 4827s ago] (8,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4837s ago] (5,)
+INFO:sqlalchemy.engine.Engine:SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1610s ago] (8,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1609s ago] (8,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 1609s ago] (8, 'uploads\\2bad18c6-9333-4980-a6b9-1b0e93ab4f02.webp', 0)
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1609s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 6637s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4901s ago] (5,)
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 6637s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4901s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 6641s ago] (1,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 6641s ago] (1,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 6641s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4910s ago] (5,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 4910s ago] (5, 1, 'Bois Chêne - 25/03/2026', '{}', 'draft', '2026-03-25 15:29:35.454516')
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4910s ago] (9,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+INFO:sqlalchemy.engine.Engine:[cached since 4910s ago] (9,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email, user.full_name, user.phone_number, user.unique_code, user.is_active, user.is_superuser, user.role, user.created_at, user.id, user.hashed_password 
+FROM user 
+WHERE user.email = ? OR user.unique_code = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4921s ago] ('marietiakou1@gmail.com', 'marietiakou1@gmail.com')
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 6652s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 6652s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 6656s ago] (1,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 6656s ago] (1,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 6656s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4923s ago] (5,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 4923s ago] (5, 5, 'Multi-Slot Frame Test - 25/03/2026', '{}', 'draft', '2026-03-25 15:29:48.624289')
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4923s ago] (10,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+INFO:sqlalchemy.engine.Engine:[cached since 4923s ago] (10,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4982s ago] (5,)
+INFO:sqlalchemy.engine.Engine:SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1754s ago] (10,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1753s ago] (10,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 1753s ago] (10, 'uploads\\a6cad77d-9b94-4083-8e62-f2cfcd814bba.webp', 0)
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1753s ago] (3,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 4992s ago] (5,)
+INFO:sqlalchemy.engine.Engine:SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1764s ago] (10,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1763s ago] (10,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 1763s ago] (10, 'uploads\\1c8d77ec-ccb1-4616-bb72-ea26d2c667aa.webp', 1)
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1763s ago] (4,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 5013s ago] (5,)
+INFO:sqlalchemy.engine.Engine:SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1786s ago] (10,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1788s ago] (10,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 1788s ago] (10, 'uploads\\b5dd2ed5-d69a-4951-85d3-9c92bc6e00a7.webp', 2)
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1788s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 5027s ago] (5,)
+INFO:sqlalchemy.engine.Engine:SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1800s ago] (10,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1802s ago] (10,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 1802s ago] (10, 'uploads\\51f438ef-9362-40fc-a032-a70b5b2db3a5.webp', 3)
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1802s ago] (6,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 5041s ago] (5,)
+INFO:sqlalchemy.engine.Engine:SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1814s ago] (10,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1816s ago] (10,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 1816s ago] (10, 'uploads\\19a6769c-1a94-4f67-9da0-683613a1a2c1.webp', 4)
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 1816s ago] (7,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 5829s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 5830s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 5837s ago] (5,)
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:[cached since 7573s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 5837s ago] (5,)
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+INFO:sqlalchemy.engine.Engine:[cached since 7573s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 7573s ago] (2,)
+INFO:sqlalchemy.engine.Engine:SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+INFO:sqlalchemy.engine.Engine:[cached since 7573s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 5840s ago] (5,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 5840s ago] (5, 2, 'Noir Mat - 25/03/2026', '{}', 'draft', '2026-03-25 15:45:05.985567')
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 5840s ago] (11,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+INFO:sqlalchemy.engine.Engine:[cached since 5840s ago] (11,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 5850s ago] (5,)
+INFO:sqlalchemy.engine.Engine:SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 2623s ago] (11,)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 2623s ago] (11,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+INFO:sqlalchemy.engine.Engine:[cached since 2623s ago] (11, 'uploads\\9fdf26e9-9c14-4f69-a3e5-08149020f9eb.webp', 0)
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 2623s ago] (8,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 6174s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+INFO:sqlalchemy.engine.Engine:[cached since 6174s ago] (5,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK

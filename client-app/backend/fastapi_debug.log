@@ -1,0 +1,36 @@
+Python path: ['', 'C:\\xampp\\htdocs\\Dossier Admin\\custom-frame\\react-version\\client-app\\backend', 'C:\\Users\\Dick Roman\\AppData\\Local\\Programs\\Python\\Python314\\python314.zip', 'C:\\Users\\Dick Roman\\AppData\\Local\\Programs\\Python\\Python314\\DLLs', 'C:\\Users\\Dick Roman\\AppData\\Local\\Programs\\Python\\Python314\\Lib', 'C:\\Users\\Dick Roman\\AppData\\Local\\Programs\\Python\\Python314', 'C:\\Users\\Dick Roman\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages']
+Current directory: C:\xampp\htdocs\Dossier Admin\custom-frame\react-version\client-app\backend
+Importing api_router...
+DEBUG: categories.py chargé – routeur créé
+api_router imported successfully
+Starting up Custom Frame API...
+2026-03-25 14:01:00,540 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 14:01:00,542 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("user")
+2026-03-25 14:01:00,543 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,545 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("category")
+2026-03-25 14:01:00,546 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,547 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("frame")
+2026-03-25 14:01:00,548 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,549 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("frameimage")
+2026-03-25 14:01:00,552 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,554 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("promocode")
+2026-03-25 14:01:00,555 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,556 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("order")
+2026-03-25 14:01:00,557 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,558 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("orderitem")
+2026-03-25 14:01:00,559 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,560 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("clientphoto")
+2026-03-25 14:01:00,561 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,562 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("project")
+2026-03-25 14:01:00,563 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,564 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("projectphoto")
+2026-03-25 14:01:00,565 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,566 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("payment")
+2026-03-25 14:01:00,568 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,570 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("review")
+2026-03-25 14:01:00,571 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,572 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("sitesettings")
+2026-03-25 14:01:00,573 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,574 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("notification")
+2026-03-25 14:01:00,575 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:01:00,576 INFO sqlalchemy.engine.Engine COMMIT

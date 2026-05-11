@@ -1,0 +1,1102 @@
+Python path: ['', 'C:\\xampp\\htdocs\\Dossier Admin\\custom-frame\\react-version\\client-app\\backend', 'C:\\Users\\Dick Roman\\AppData\\Local\\Programs\\Python\\Python314\\python314.zip', 'C:\\Users\\Dick Roman\\AppData\\Local\\Programs\\Python\\Python314\\DLLs', 'C:\\Users\\Dick Roman\\AppData\\Local\\Programs\\Python\\Python314\\Lib', 'C:\\Users\\Dick Roman\\AppData\\Local\\Programs\\Python\\Python314', 'C:\\Users\\Dick Roman\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages']
+Current directory: C:\xampp\htdocs\Dossier Admin\custom-frame\react-version\client-app\backend
+Importing api_router...
+DEBUG: categories.py chargé – routeur créé
+api_router imported successfully
+Starting up Custom Frame API...
+2026-03-25 14:05:30,687 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 14:05:30,690 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("user")
+2026-03-25 14:05:30,691 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,694 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("category")
+2026-03-25 14:05:30,695 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,697 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("frame")
+2026-03-25 14:05:30,698 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,700 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("frameimage")
+2026-03-25 14:05:30,701 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,702 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("promocode")
+2026-03-25 14:05:30,704 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,706 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("order")
+2026-03-25 14:05:30,707 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,709 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("orderitem")
+2026-03-25 14:05:30,710 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,711 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("clientphoto")
+2026-03-25 14:05:30,713 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,714 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("project")
+2026-03-25 14:05:30,716 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,717 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("projectphoto")
+2026-03-25 14:05:30,718 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,720 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("payment")
+2026-03-25 14:05:30,722 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,723 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("review")
+2026-03-25 14:05:30,724 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,726 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("sitesettings")
+2026-03-25 14:05:30,727 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,728 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("notification")
+2026-03-25 14:05:30,729 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-25 14:05:30,731 INFO sqlalchemy.engine.Engine COMMIT
+Database initialized.
+DEBUG: appel GET /client/categories
+2026-03-25 14:38:49,352 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 14:38:49,724 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 14:38:49,727 INFO sqlalchemy.engine.Engine [generated in 0.00370s] ()
+INFO:     127.0.0.1:53011 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 14:38:49,748 INFO sqlalchemy.engine.Engine ROLLBACK
+DEBUG: appel GET /client/categories
+2026-03-25 14:38:49,768 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 14:38:49,773 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 14:38:49,774 INFO sqlalchemy.engine.Engine [cached since 0.05059s ago] ()
+INFO:     127.0.0.1:53011 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 14:38:49,789 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-03-25 14:38:51,441 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 14:38:51,461 INFO sqlalchemy.engine.Engine SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+2026-03-25 14:38:51,463 INFO sqlalchemy.engine.Engine [generated in 0.00180s] (1,)
+2026-03-25 14:38:51,474 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 14:38:51,475 INFO sqlalchemy.engine.Engine [generated in 0.00141s] (1,)
+2026-03-25 14:38:51,483 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 14:38:51,484 INFO sqlalchemy.engine.Engine [cached since 0.01075s ago] (5,)
+INFO:     127.0.0.1:53011 - "GET /api/v1/client/products?category_id=1 HTTP/1.1" 200 OK
+2026-03-25 14:38:51,488 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:53011 - "OPTIONS /api/v1/client/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53011 - "POST /api/v1/client/projects HTTP/1.1" 401 Unauthorized
+DEBUG: appel GET /client/categories
+2026-03-25 15:07:31,028 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:07:31,087 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 15:07:31,088 INFO sqlalchemy.engine.Engine [cached since 1721s ago] ()
+INFO:     127.0.0.1:64030 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 15:07:31,096 INFO sqlalchemy.engine.Engine ROLLBACK
+DEBUG: appel GET /client/categories
+2026-03-25 15:07:31,229 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:07:31,234 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 15:07:31,236 INFO sqlalchemy.engine.Engine [cached since 1722s ago] ()
+INFO:     127.0.0.1:64030 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 15:07:31,242 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-03-25 15:07:34,924 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:07:34,926 INFO sqlalchemy.engine.Engine SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+2026-03-25 15:07:34,927 INFO sqlalchemy.engine.Engine [cached since 1723s ago] (1,)
+2026-03-25 15:07:34,930 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 15:07:34,931 INFO sqlalchemy.engine.Engine [cached since 1723s ago] (1,)
+2026-03-25 15:07:34,933 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 15:07:34,934 INFO sqlalchemy.engine.Engine [cached since 1723s ago] (5,)
+INFO:     127.0.0.1:64030 - "GET /api/v1/client/products?category_id=1 HTTP/1.1" 200 OK
+2026-03-25 15:07:34,937 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-03-25 15:07:40,598 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:07:40,616 INFO sqlalchemy.engine.Engine SELECT user.email, user.full_name, user.phone_number, user.unique_code, user.is_active, user.is_superuser, user.role, user.created_at, user.id, user.hashed_password 
+FROM user 
+WHERE user.email = ? OR user.unique_code = ?
+2026-03-25 15:07:40,617 INFO sqlalchemy.engine.Engine [generated in 0.00164s] ('marietiakou1@gmail.com', 'marietiakou1@gmail.com')
+INFO:     127.0.0.1:58006 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+2026-03-25 15:07:40,998 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:58006 - "OPTIONS /api/v1/client/categories HTTP/1.1" 200 OK
+DEBUG: appel GET /client/categories
+2026-03-25 15:07:41,129 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:07:41,132 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 15:07:41,137 INFO sqlalchemy.engine.Engine [cached since 1731s ago] ()
+INFO:     127.0.0.1:58006 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 15:07:41,147 INFO sqlalchemy.engine.Engine ROLLBACK
+DEBUG: appel GET /client/categories
+2026-03-25 15:07:41,157 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:07:41,159 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 15:07:41,164 INFO sqlalchemy.engine.Engine [cached since 1731s ago] ()
+INFO:     127.0.0.1:58006 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 15:07:41,170 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:58006 - "OPTIONS /api/v1/client/products?category_id=1 HTTP/1.1" 200 OK
+2026-03-25 15:07:44,573 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:07:44,576 INFO sqlalchemy.engine.Engine SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+2026-03-25 15:07:44,589 INFO sqlalchemy.engine.Engine [cached since 1733s ago] (1,)
+2026-03-25 15:07:44,592 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 15:07:44,598 INFO sqlalchemy.engine.Engine [cached since 1733s ago] (1,)
+2026-03-25 15:07:44,600 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 15:07:44,601 INFO sqlalchemy.engine.Engine [cached since 1733s ago] (5,)
+INFO:     127.0.0.1:58006 - "GET /api/v1/client/products?category_id=1 HTTP/1.1" 200 OK
+2026-03-25 15:07:44,604 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:58006 - "OPTIONS /api/v1/client/projects HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 15:07:45,596 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:07:45,601 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 15:07:45,602 INFO sqlalchemy.engine.Engine [generated in 0.00156s] (5,)
+2026-03-25 15:07:45,718 INFO sqlalchemy.engine.Engine INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+2026-03-25 15:07:45,720 INFO sqlalchemy.engine.Engine [generated in 0.00155s] (5, 1, 'Bois Chêne - 25/03/2026', '{}', 'draft', '2026-03-25 14:07:45.682626')
+2026-03-25 15:07:45,734 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 15:07:45,754 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:07:45,762 INFO sqlalchemy.engine.Engine SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 15:07:45,765 INFO sqlalchemy.engine.Engine [generated in 0.00779s] (2,)
+2026-03-25 15:07:45,776 INFO sqlalchemy.engine.Engine SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+2026-03-25 15:07:45,778 INFO sqlalchemy.engine.Engine [generated in 0.00406s] (2,)
+INFO:     127.0.0.1:58006 - "POST /api/v1/client/projects HTTP/1.1" 200 OK
+2026-03-25 15:07:45,782 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:64028 - "OPTIONS /api/v1/client/projects/undefined/photos HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 15:08:00,615 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:08:00,618 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 15:08:00,620 INFO sqlalchemy.engine.Engine [cached since 15.02s ago] (5,)
+2026-03-25 15:08:00,675 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:64028 - "POST /api/v1/client/projects/undefined/photos HTTP/1.1" 422 Unprocessable Content
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 15:08:42,036 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:08:42,079 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 15:08:42,080 INFO sqlalchemy.engine.Engine [cached since 56.48s ago] (5,)
+2026-03-25 15:08:42,083 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55171 - "POST /api/v1/client/projects/undefined/photos HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:52071 - "OPTIONS /api/v1/client/categories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64036 - "OPTIONS /api/v1/client/categories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52071 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200 OK
+DEBUG: appel GET /client/categories
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 15:43:06,284 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:43:06,312 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 15:43:06,326 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:43:06,328 INFO sqlalchemy.engine.Engine [cached since 3857s ago] ()
+2026-03-25 15:43:06,332 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 15:43:06,340 INFO sqlalchemy.engine.Engine [cached since 2121s ago] (5,)
+INFO:     127.0.0.1:55609 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 15:43:06,371 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:52902 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 15:43:06,380 INFO sqlalchemy.engine.Engine ROLLBACK
+DEBUG: appel GET /client/categories
+2026-03-25 15:43:06,465 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 15:43:06,467 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:43:06,468 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 15:43:06,471 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 15:43:06,471 INFO sqlalchemy.engine.Engine [cached since 3857s ago] ()
+2026-03-25 15:43:06,472 INFO sqlalchemy.engine.Engine [cached since 2121s ago] (5,)
+INFO:     127.0.0.1:55609 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 15:43:06,485 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:52902 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 15:43:06,495 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:52902 - "OPTIONS /api/v1/client/products?category_id=2 HTTP/1.1" 200 OK
+2026-03-25 15:43:08,879 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:43:08,881 INFO sqlalchemy.engine.Engine SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+2026-03-25 15:43:08,882 INFO sqlalchemy.engine.Engine [cached since 3857s ago] (2,)
+2026-03-25 15:43:08,888 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 15:43:08,889 INFO sqlalchemy.engine.Engine [cached since 3857s ago] (2,)
+INFO:     127.0.0.1:52902 - "GET /api/v1/client/products?category_id=2 HTTP/1.1" 200 OK
+2026-03-25 15:43:08,895 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:52902 - "OPTIONS /api/v1/client/projects HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 15:43:09,944 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:43:09,946 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 15:43:09,948 INFO sqlalchemy.engine.Engine [cached since 2124s ago] (5,)
+2026-03-25 15:43:09,977 INFO sqlalchemy.engine.Engine INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+2026-03-25 15:43:09,981 INFO sqlalchemy.engine.Engine [cached since 2124s ago] (5, 2, 'Noir Mat - 25/03/2026', '{}', 'draft', '2026-03-25 14:43:09.962511')
+2026-03-25 15:43:09,994 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 15:43:10,012 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:43:10,018 INFO sqlalchemy.engine.Engine SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 15:43:10,019 INFO sqlalchemy.engine.Engine [cached since 2124s ago] (3,)
+2026-03-25 15:43:10,023 INFO sqlalchemy.engine.Engine SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+2026-03-25 15:43:10,029 INFO sqlalchemy.engine.Engine [cached since 2124s ago] (3,)
+INFO:     127.0.0.1:55609 - "POST /api/v1/client/projects HTTP/1.1" 200 OK
+2026-03-25 15:43:10,034 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:64028 - "OPTIONS /api/v1/client/projects/undefined/photos HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 15:43:20,907 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:43:20,909 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 15:43:20,911 INFO sqlalchemy.engine.Engine [cached since 2135s ago] (5,)
+2026-03-25 15:43:20,915 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:64028 - "POST /api/v1/client/projects/undefined/photos HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:64031 - "OPTIONS /api/v1/client/categories HTTP/1.1" 200 OK
+DEBUG: appel GET /client/categories
+2026-03-25 15:55:44,233 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:55:44,237 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 15:55:44,238 INFO sqlalchemy.engine.Engine [cached since 4615s ago] ()
+INFO:     127.0.0.1:64031 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 15:55:44,302 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:50972 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57600 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200 OK
+DEBUG: appel GET /client/categories
+2026-03-25 15:55:44,469 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:55:44,471 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 15:55:44,476 INFO sqlalchemy.engine.Engine [cached since 4615s ago] ()
+INFO:     127.0.0.1:64031 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 15:55:44,481 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 15:55:44,737 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:55:44,820 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 15:55:44,821 INFO sqlalchemy.engine.Engine [cached since 2879s ago] (5,)
+INFO:     127.0.0.1:57600 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 15:55:44,848 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 15:55:44,872 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:55:44,878 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 15:55:44,904 INFO sqlalchemy.engine.Engine [cached since 2879s ago] (5,)
+INFO:     127.0.0.1:57600 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 15:55:44,944 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:57600 - "OPTIONS /api/v1/client/products?category_id=3 HTTP/1.1" 200 OK
+2026-03-25 15:55:47,348 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:55:47,350 INFO sqlalchemy.engine.Engine SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+2026-03-25 15:55:47,351 INFO sqlalchemy.engine.Engine [cached since 4616s ago] (3,)
+2026-03-25 15:55:47,355 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 15:55:47,367 INFO sqlalchemy.engine.Engine [cached since 4616s ago] (3,)
+INFO:     127.0.0.1:57600 - "GET /api/v1/client/products?category_id=3 HTTP/1.1" 200 OK
+2026-03-25 15:55:47,371 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:57600 - "OPTIONS /api/v1/client/projects HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 15:55:49,308 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:55:49,312 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 15:55:49,315 INFO sqlalchemy.engine.Engine [cached since 2884s ago] (5,)
+2026-03-25 15:55:49,320 INFO sqlalchemy.engine.Engine INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+2026-03-25 15:55:49,321 INFO sqlalchemy.engine.Engine [cached since 2884s ago] (5, 3, 'Trio Familial - 25/03/2026', '{}', 'draft', '2026-03-25 14:55:49.319087')
+2026-03-25 15:55:49,326 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 15:55:49,344 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:55:49,350 INFO sqlalchemy.engine.Engine SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 15:55:49,352 INFO sqlalchemy.engine.Engine [cached since 2884s ago] (4,)
+2026-03-25 15:55:49,355 INFO sqlalchemy.engine.Engine SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+2026-03-25 15:55:49,367 INFO sqlalchemy.engine.Engine [cached since 2884s ago] (4,)
+INFO:     127.0.0.1:64031 - "POST /api/v1/client/projects HTTP/1.1" 200 OK
+2026-03-25 15:55:49,377 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:62049 - "OPTIONS /api/v1/client/projects/undefined/photos HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 15:56:00,294 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 15:56:00,296 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 15:56:00,297 INFO sqlalchemy.engine.Engine [cached since 2895s ago] (5,)
+2026-03-25 15:56:00,337 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:62049 - "POST /api/v1/client/projects/undefined/photos HTTP/1.1" 422 Unprocessable Content
+Registering user: test_oaiiy@example.com
+2026-03-25 16:01:32,506 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:01:32,515 INFO sqlalchemy.engine.Engine SELECT user.email, user.full_name, user.phone_number, user.unique_code, user.is_active, user.is_superuser, user.role, user.created_at, user.id, user.hashed_password 
+FROM user 
+WHERE user.email = ?
+2026-03-25 16:01:32,516 INFO sqlalchemy.engine.Engine [generated in 0.00143s] ('test_oaiiy@example.com',)
+2026-03-25 16:01:32,633 INFO sqlalchemy.engine.Engine INSERT INTO user (email, full_name, phone_number, unique_code, is_active, is_superuser, role, created_at, hashed_password) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-03-25 16:01:32,634 INFO sqlalchemy.engine.Engine [generated in 0.00241s] ('test_oaiiy@example.com', 'Test User', '12345678', 'MDE2P6', 1, 0, 'client', '2026-03-25 15:01:32.622963', '$2b$10$I7y1N/qK/N7gW4EaovdIEOTh8AkZ9cU/RRuV9I/ARZVwZ9EHLg6ZG')
+2026-03-25 16:01:32,640 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:01:32,668 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:01:32,674 INFO sqlalchemy.engine.Engine SELECT user.email, user.full_name, user.phone_number, user.unique_code, user.is_active, user.is_superuser, user.role, user.created_at, user.id, user.hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:01:32,676 INFO sqlalchemy.engine.Engine [generated in 0.00211s] (8,)
+INFO:     127.0.0.1:52807 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+2026-03-25 16:01:32,683 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-03-25 16:01:32,697 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:01:32,698 INFO sqlalchemy.engine.Engine SELECT user.email, user.full_name, user.phone_number, user.unique_code, user.is_active, user.is_superuser, user.role, user.created_at, user.id, user.hashed_password 
+FROM user 
+WHERE user.email = ? OR user.unique_code = ?
+2026-03-25 16:01:32,699 INFO sqlalchemy.engine.Engine [cached since 3232s ago] ('test_oaiiy@example.com', 'test_oaiiy@example.com')
+INFO:     127.0.0.1:52808 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+2026-03-25 16:01:32,804 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:01:32,810 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:01:32,811 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:01:32,813 INFO sqlalchemy.engine.Engine [cached since 3227s ago] (8,)
+2026-03-25 16:01:32,816 INFO sqlalchemy.engine.Engine INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+2026-03-25 16:01:32,817 INFO sqlalchemy.engine.Engine [cached since 3227s ago] (8, 1, 'Test Project', '{"test": true}', 'draft', '2026-03-25 15:01:32.815648')
+2026-03-25 16:01:32,819 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:01:32,849 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:01:32,856 INFO sqlalchemy.engine.Engine SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:01:32,858 INFO sqlalchemy.engine.Engine [cached since 3227s ago] (5,)
+2026-03-25 16:01:32,861 INFO sqlalchemy.engine.Engine SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+2026-03-25 16:01:32,863 INFO sqlalchemy.engine.Engine [cached since 3227s ago] (5,)
+INFO:     127.0.0.1:52809 - "POST /api/v1/client/projects HTTP/1.1" 200 OK
+2026-03-25 16:01:32,866 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:01:33,092 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:01:33,093 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:01:33,094 INFO sqlalchemy.engine.Engine [cached since 3227s ago] (8,)
+2026-03-25 16:01:33,100 INFO sqlalchemy.engine.Engine SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:01:33,101 INFO sqlalchemy.engine.Engine [generated in 0.00115s] (5,)
+2026-03-25 16:01:34,285 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+2026-03-25 16:01:34,286 INFO sqlalchemy.engine.Engine [generated in 0.00120s] (5,)
+2026-03-25 16:01:34,290 INFO sqlalchemy.engine.Engine INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+2026-03-25 16:01:34,292 INFO sqlalchemy.engine.Engine [generated in 0.00113s] (5, 'uploads\\acd83c3f-38af-4386-9b25-db5c2f31ef08.webp', 0)
+2026-03-25 16:01:34,295 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:01:34,315 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:01:34,319 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+2026-03-25 16:01:34,320 INFO sqlalchemy.engine.Engine [generated in 0.00152s] (1,)
+INFO:     127.0.0.1:52810 - "POST /api/v1/client/projects/5/photos HTTP/1.1" 200 OK
+2026-03-25 16:01:34,331 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:53985 - "OPTIONS /api/v1/client/categories HTTP/1.1" 200 OK
+DEBUG: appel GET /client/categories
+2026-03-25 16:09:15,676 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:09:15,679 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:09:15,680 INFO sqlalchemy.engine.Engine [cached since 5426s ago] ()
+INFO:     127.0.0.1:53985 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:09:15,701 INFO sqlalchemy.engine.Engine ROLLBACK
+DEBUG: appel GET /client/categories
+2026-03-25 16:09:15,767 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:09:15,769 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:09:15,771 INFO sqlalchemy.engine.Engine [cached since 5426s ago] ()
+INFO:     127.0.0.1:53985 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:09:15,785 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:54570 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:09:15,843 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:09:15,870 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:09:15,871 INFO sqlalchemy.engine.Engine [cached since 3690s ago] (5,)
+INFO:     127.0.0.1:53985 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:09:15,908 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:09:15,958 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:09:15,959 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:09:15,961 INFO sqlalchemy.engine.Engine [cached since 3690s ago] (5,)
+INFO:     127.0.0.1:53985 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:09:15,985 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:53985 - "OPTIONS /api/v1/client/products?category_id=4 HTTP/1.1" 200 OK
+2026-03-25 16:09:20,572 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:09:20,573 INFO sqlalchemy.engine.Engine SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+2026-03-25 16:09:20,575 INFO sqlalchemy.engine.Engine [cached since 5429s ago] (4,)
+INFO:     127.0.0.1:53985 - "GET /api/v1/client/products?category_id=4 HTTP/1.1" 200 OK
+2026-03-25 16:09:20,579 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:60703 - "OPTIONS /api/v1/auth/login HTTP/1.1" 200 OK
+2026-03-25 16:09:32,657 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:09:32,659 INFO sqlalchemy.engine.Engine SELECT user.email, user.full_name, user.phone_number, user.unique_code, user.is_active, user.is_superuser, user.role, user.created_at, user.id, user.hashed_password 
+FROM user 
+WHERE user.email = ? OR user.unique_code = ?
+2026-03-25 16:09:32,661 INFO sqlalchemy.engine.Engine [cached since 3712s ago] ('marietiakou1@gmail.com', 'marietiakou1@gmail.com')
+INFO:     127.0.0.1:58812 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+2026-03-25 16:09:33,018 INFO sqlalchemy.engine.Engine ROLLBACK
+DEBUG: appel GET /client/categories
+2026-03-25 16:09:33,175 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:09:33,178 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:09:33,179 INFO sqlalchemy.engine.Engine [cached since 5443s ago] ()
+INFO:     127.0.0.1:58812 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:09:33,184 INFO sqlalchemy.engine.Engine ROLLBACK
+DEBUG: appel GET /client/categories
+2026-03-25 16:09:33,329 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:09:33,330 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:09:33,332 INFO sqlalchemy.engine.Engine [cached since 5444s ago] ()
+INFO:     127.0.0.1:58812 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:09:33,336 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:58812 - "OPTIONS /api/v1/client/products?category_id=2 HTTP/1.1" 200 OK
+2026-03-25 16:09:35,987 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:09:35,992 INFO sqlalchemy.engine.Engine SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+2026-03-25 16:09:35,993 INFO sqlalchemy.engine.Engine [cached since 5445s ago] (2,)
+2026-03-25 16:09:35,996 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 16:09:35,998 INFO sqlalchemy.engine.Engine [cached since 5445s ago] (2,)
+INFO:     127.0.0.1:58812 - "GET /api/v1/client/products?category_id=2 HTTP/1.1" 200 OK
+2026-03-25 16:09:36,002 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:58812 - "OPTIONS /api/v1/client/projects HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:09:36,885 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:09:36,887 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:09:36,887 INFO sqlalchemy.engine.Engine [cached since 3711s ago] (5,)
+2026-03-25 16:09:36,893 INFO sqlalchemy.engine.Engine INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+2026-03-25 16:09:36,894 INFO sqlalchemy.engine.Engine [cached since 3711s ago] (5, 2, 'Noir Mat - 25/03/2026', '{}', 'draft', '2026-03-25 15:09:36.892875')
+2026-03-25 16:09:36,898 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:09:36,919 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:09:36,927 INFO sqlalchemy.engine.Engine SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:09:36,928 INFO sqlalchemy.engine.Engine [cached since 3711s ago] (6,)
+2026-03-25 16:09:36,931 INFO sqlalchemy.engine.Engine SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+2026-03-25 16:09:36,933 INFO sqlalchemy.engine.Engine [cached since 3711s ago] (6,)
+INFO:     127.0.0.1:60703 - "POST /api/v1/client/projects HTTP/1.1" 200 OK
+2026-03-25 16:09:36,937 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:51221 - "OPTIONS /api/v1/client/projects/undefined/photos HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:09:51,175 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:09:51,198 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:09:51,199 INFO sqlalchemy.engine.Engine [cached since 3726s ago] (5,)
+2026-03-25 16:09:51,202 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:51221 - "POST /api/v1/client/projects/undefined/photos HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:49865 - "OPTIONS /api/v1/client/categories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53078 - "OPTIONS /api/v1/client/categories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50982 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53455 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200 OK
+DEBUG: appel GET /client/categories
+2026-03-25 16:23:50,027 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:23:50,029 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:23:50,030 INFO sqlalchemy.engine.Engine [cached since 6300s ago] ()
+INFO:     127.0.0.1:49865 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:23:50,104 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:23:50,323 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:23:50,330 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:23:50,343 INFO sqlalchemy.engine.Engine [cached since 4565s ago] (5,)
+DEBUG: appel GET /client/categories
+2026-03-25 16:23:50,349 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+INFO:     127.0.0.1:53455 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:23:50,356 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:23:50,357 INFO sqlalchemy.engine.Engine [cached since 6301s ago] ()
+INFO:     127.0.0.1:49865 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:23:50,362 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-03-25 16:23:50,365 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:23:50,396 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:23:50,397 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:23:50,398 INFO sqlalchemy.engine.Engine [cached since 4565s ago] (5,)
+INFO:     127.0.0.1:53455 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:23:50,410 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:53455 - "OPTIONS /api/v1/client/products?category_id=2 HTTP/1.1" 200 OK
+2026-03-25 16:23:52,123 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:23:52,124 INFO sqlalchemy.engine.Engine SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+2026-03-25 16:23:52,127 INFO sqlalchemy.engine.Engine [cached since 6301s ago] (2,)
+2026-03-25 16:23:52,144 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 16:23:52,145 INFO sqlalchemy.engine.Engine [cached since 6301s ago] (2,)
+INFO:     127.0.0.1:53455 - "GET /api/v1/client/products?category_id=2 HTTP/1.1" 200 OK
+2026-03-25 16:23:52,148 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:53455 - "OPTIONS /api/v1/client/projects HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:23:53,443 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:23:53,445 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:23:53,446 INFO sqlalchemy.engine.Engine [cached since 4568s ago] (5,)
+2026-03-25 16:23:53,461 INFO sqlalchemy.engine.Engine INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+2026-03-25 16:23:53,462 INFO sqlalchemy.engine.Engine [cached since 4568s ago] (5, 2, 'Noir Mat - 25/03/2026', '{}', 'draft', '2026-03-25 15:23:53.460350')
+2026-03-25 16:23:53,465 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:23:53,492 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:23:53,495 INFO sqlalchemy.engine.Engine SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:23:53,496 INFO sqlalchemy.engine.Engine [cached since 4568s ago] (7,)
+2026-03-25 16:23:53,500 INFO sqlalchemy.engine.Engine SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+2026-03-25 16:23:53,511 INFO sqlalchemy.engine.Engine [cached since 4568s ago] (7,)
+INFO:     127.0.0.1:49865 - "POST /api/v1/client/projects HTTP/1.1" 200 OK
+2026-03-25 16:23:53,516 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:56587 - "OPTIONS /api/v1/client/projects/undefined/photos HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:24:04,429 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:24:04,430 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:24:04,431 INFO sqlalchemy.engine.Engine [cached since 4579s ago] (5,)
+2026-03-25 16:24:04,436 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:56587 - "POST /api/v1/client/projects/undefined/photos HTTP/1.1" 422 Unprocessable Content
+DEBUG: appel GET /client/categories
+2026-03-25 16:28:07,815 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:28:07,818 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:28:07,820 INFO sqlalchemy.engine.Engine [cached since 6558s ago] ()
+INFO:     127.0.0.1:53260 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:28:07,826 INFO sqlalchemy.engine.Engine ROLLBACK
+DEBUG: appel GET /client/categories
+2026-03-25 16:28:07,873 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:28:07,874 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:28:07,875 INFO sqlalchemy.engine.Engine [cached since 6558s ago] ()
+INFO:     127.0.0.1:53260 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:28:07,880 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:28:07,946 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:28:07,962 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:28:07,972 INFO sqlalchemy.engine.Engine [cached since 4822s ago] (5,)
+INFO:     127.0.0.1:53260 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:28:07,990 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:28:08,029 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:28:08,035 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:28:08,037 INFO sqlalchemy.engine.Engine [cached since 4822s ago] (5,)
+INFO:     127.0.0.1:53260 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:28:08,053 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-03-25 16:28:12,103 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:28:12,104 INFO sqlalchemy.engine.Engine SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+2026-03-25 16:28:12,105 INFO sqlalchemy.engine.Engine [cached since 6561s ago] (2,)
+2026-03-25 16:28:12,114 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 16:28:12,120 INFO sqlalchemy.engine.Engine [cached since 6561s ago] (2,)
+INFO:     127.0.0.1:53260 - "GET /api/v1/client/products?category_id=2 HTTP/1.1" 200 OK
+2026-03-25 16:28:12,124 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:28:12,992 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:28:12,995 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:28:12,996 INFO sqlalchemy.engine.Engine [cached since 4827s ago] (5,)
+2026-03-25 16:28:13,000 INFO sqlalchemy.engine.Engine INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+2026-03-25 16:28:13,002 INFO sqlalchemy.engine.Engine [cached since 4827s ago] (5, 2, 'Noir Mat - 25/03/2026', '{}', 'draft', '2026-03-25 15:28:12.998551')
+2026-03-25 16:28:13,006 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:28:13,022 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:28:13,024 INFO sqlalchemy.engine.Engine SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:28:13,025 INFO sqlalchemy.engine.Engine [cached since 4827s ago] (8,)
+2026-03-25 16:28:13,028 INFO sqlalchemy.engine.Engine SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+2026-03-25 16:28:13,029 INFO sqlalchemy.engine.Engine [cached since 4827s ago] (8,)
+INFO:     127.0.0.1:53260 - "POST /api/v1/client/projects HTTP/1.1" 200 OK
+2026-03-25 16:28:13,032 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:49344 - "OPTIONS /api/v1/client/projects/8/photos HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:28:23,031 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:28:23,033 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:28:23,035 INFO sqlalchemy.engine.Engine [cached since 4837s ago] (5,)
+2026-03-25 16:28:23,038 INFO sqlalchemy.engine.Engine SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:28:23,039 INFO sqlalchemy.engine.Engine [cached since 1610s ago] (8,)
+2026-03-25 16:28:23,532 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+2026-03-25 16:28:23,535 INFO sqlalchemy.engine.Engine [cached since 1609s ago] (8,)
+2026-03-25 16:28:23,537 INFO sqlalchemy.engine.Engine INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+2026-03-25 16:28:23,538 INFO sqlalchemy.engine.Engine [cached since 1609s ago] (8, 'uploads\\2bad18c6-9333-4980-a6b9-1b0e93ab4f02.webp', 0)
+2026-03-25 16:28:23,540 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:28:23,562 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:28:23,570 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+2026-03-25 16:28:23,571 INFO sqlalchemy.engine.Engine [cached since 1609s ago] (2,)
+INFO:     127.0.0.1:49344 - "POST /api/v1/client/projects/8/photos HTTP/1.1" 200 OK
+2026-03-25 16:28:23,575 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:62428 - "OPTIONS /api/v1/client/shipping/zones HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53257 - "OPTIONS /api/v1/client/projects/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59058 - "OPTIONS /api/v1/client/projects/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56114 - "OPTIONS /api/v1/client/shipping/zones HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56114 - "GET /api/v1/client/shipping/zones HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59058 - "GET /api/v1/client/projects/8 HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:56114 - "GET /api/v1/client/shipping/zones HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59058 - "GET /api/v1/client/projects/8 HTTP/1.1" 405 Method Not Allowed
+DEBUG: appel GET /client/categories
+2026-03-25 16:29:26,682 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:26,686 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:29:26,688 INFO sqlalchemy.engine.Engine [cached since 6637s ago] ()
+INFO:     127.0.0.1:56366 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:29:26,893 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:29:26,896 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:26,918 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:29:26,919 INFO sqlalchemy.engine.Engine [cached since 4901s ago] (5,)
+INFO:     127.0.0.1:64273 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+DEBUG: appel GET /client/categories
+2026-03-25 16:29:26,953 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:26,955 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:29:26,957 INFO sqlalchemy.engine.Engine [cached since 6637s ago] ()
+2026-03-25 16:29:26,967 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:56366 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:29:27,033 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:27,037 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-03-25 16:29:27,038 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:29:27,039 INFO sqlalchemy.engine.Engine [cached since 4901s ago] (5,)
+INFO:     127.0.0.1:64273 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:29:27,048 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:57200 - "OPTIONS /api/v1/client/products?category_id=1 HTTP/1.1" 200 OK
+2026-03-25 16:29:32,265 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:32,267 INFO sqlalchemy.engine.Engine SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+2026-03-25 16:29:32,268 INFO sqlalchemy.engine.Engine [cached since 6641s ago] (1,)
+2026-03-25 16:29:32,271 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 16:29:32,273 INFO sqlalchemy.engine.Engine [cached since 6641s ago] (1,)
+2026-03-25 16:29:32,275 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 16:29:32,276 INFO sqlalchemy.engine.Engine [cached since 6641s ago] (5,)
+INFO:     127.0.0.1:57200 - "GET /api/v1/client/products?category_id=1 HTTP/1.1" 200 OK
+2026-03-25 16:29:32,279 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:29:35,445 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:35,450 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:29:35,451 INFO sqlalchemy.engine.Engine [cached since 4910s ago] (5,)
+2026-03-25 16:29:35,455 INFO sqlalchemy.engine.Engine INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+2026-03-25 16:29:35,456 INFO sqlalchemy.engine.Engine [cached since 4910s ago] (5, 1, 'Bois Chêne - 25/03/2026', '{}', 'draft', '2026-03-25 15:29:35.454516')
+2026-03-25 16:29:35,462 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:29:35,483 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:35,488 INFO sqlalchemy.engine.Engine SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:29:35,489 INFO sqlalchemy.engine.Engine [cached since 4910s ago] (9,)
+2026-03-25 16:29:35,495 INFO sqlalchemy.engine.Engine SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+2026-03-25 16:29:35,497 INFO sqlalchemy.engine.Engine [cached since 4910s ago] (9,)
+INFO:     127.0.0.1:57200 - "POST /api/v1/client/projects HTTP/1.1" 200 OK
+2026-03-25 16:29:35,500 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:63619 - "OPTIONS /api/v1/auth/login HTTP/1.1" 200 OK
+2026-03-25 16:29:41,306 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:41,307 INFO sqlalchemy.engine.Engine SELECT user.email, user.full_name, user.phone_number, user.unique_code, user.is_active, user.is_superuser, user.role, user.created_at, user.id, user.hashed_password 
+FROM user 
+WHERE user.email = ? OR user.unique_code = ?
+2026-03-25 16:29:41,308 INFO sqlalchemy.engine.Engine [cached since 4921s ago] ('marietiakou1@gmail.com', 'marietiakou1@gmail.com')
+INFO:     127.0.0.1:58883 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+2026-03-25 16:29:41,469 INFO sqlalchemy.engine.Engine ROLLBACK
+DEBUG: appel GET /client/categories
+2026-03-25 16:29:41,549 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:41,551 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:29:41,553 INFO sqlalchemy.engine.Engine [cached since 6652s ago] ()
+INFO:     127.0.0.1:58883 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:29:41,557 INFO sqlalchemy.engine.Engine ROLLBACK
+DEBUG: appel GET /client/categories
+2026-03-25 16:29:41,574 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:41,577 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:29:41,579 INFO sqlalchemy.engine.Engine [cached since 6652s ago] ()
+INFO:     127.0.0.1:58883 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:29:41,588 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-03-25 16:29:47,312 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:47,327 INFO sqlalchemy.engine.Engine SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+2026-03-25 16:29:47,339 INFO sqlalchemy.engine.Engine [cached since 6656s ago] (1,)
+2026-03-25 16:29:47,349 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 16:29:47,417 INFO sqlalchemy.engine.Engine [cached since 6656s ago] (1,)
+2026-03-25 16:29:47,419 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 16:29:47,420 INFO sqlalchemy.engine.Engine [cached since 6656s ago] (5,)
+INFO:     127.0.0.1:64085 - "GET /api/v1/client/products?category_id=1 HTTP/1.1" 200 OK
+2026-03-25 16:29:47,424 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:29:48,615 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:48,618 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:29:48,620 INFO sqlalchemy.engine.Engine [cached since 4923s ago] (5,)
+2026-03-25 16:29:48,625 INFO sqlalchemy.engine.Engine INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+2026-03-25 16:29:48,629 INFO sqlalchemy.engine.Engine [cached since 4923s ago] (5, 5, 'Multi-Slot Frame Test - 25/03/2026', '{}', 'draft', '2026-03-25 15:29:48.624289')
+2026-03-25 16:29:48,632 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:29:48,656 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:29:48,659 INFO sqlalchemy.engine.Engine SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:29:48,661 INFO sqlalchemy.engine.Engine [cached since 4923s ago] (10,)
+2026-03-25 16:29:48,663 INFO sqlalchemy.engine.Engine SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+2026-03-25 16:29:48,665 INFO sqlalchemy.engine.Engine [cached since 4923s ago] (10,)
+INFO:     127.0.0.1:64085 - "POST /api/v1/client/projects HTTP/1.1" 200 OK
+2026-03-25 16:29:48,668 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:60301 - "OPTIONS /api/v1/client/projects/10/photos HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:30:47,161 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:30:47,176 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:30:47,177 INFO sqlalchemy.engine.Engine [cached since 4982s ago] (5,)
+2026-03-25 16:30:47,181 INFO sqlalchemy.engine.Engine SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:30:47,182 INFO sqlalchemy.engine.Engine [cached since 1754s ago] (10,)
+2026-03-25 16:30:47,668 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+2026-03-25 16:30:47,670 INFO sqlalchemy.engine.Engine [cached since 1753s ago] (10,)
+2026-03-25 16:30:47,672 INFO sqlalchemy.engine.Engine INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+2026-03-25 16:30:47,673 INFO sqlalchemy.engine.Engine [cached since 1753s ago] (10, 'uploads\\a6cad77d-9b94-4083-8e62-f2cfcd814bba.webp', 0)
+2026-03-25 16:30:47,676 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:30:47,697 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:30:47,701 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+2026-03-25 16:30:47,702 INFO sqlalchemy.engine.Engine [cached since 1753s ago] (3,)
+INFO:     127.0.0.1:60301 - "POST /api/v1/client/projects/10/photos HTTP/1.1" 200 OK
+2026-03-25 16:30:47,706 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:30:57,213 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:30:57,214 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:30:57,215 INFO sqlalchemy.engine.Engine [cached since 4992s ago] (5,)
+2026-03-25 16:30:57,218 INFO sqlalchemy.engine.Engine SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:30:57,219 INFO sqlalchemy.engine.Engine [cached since 1764s ago] (10,)
+2026-03-25 16:30:57,763 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+2026-03-25 16:30:57,765 INFO sqlalchemy.engine.Engine [cached since 1763s ago] (10,)
+2026-03-25 16:30:57,767 INFO sqlalchemy.engine.Engine INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+2026-03-25 16:30:57,768 INFO sqlalchemy.engine.Engine [cached since 1763s ago] (10, 'uploads\\1c8d77ec-ccb1-4616-bb72-ea26d2c667aa.webp', 1)
+2026-03-25 16:30:57,772 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:30:57,796 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:30:57,799 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+2026-03-25 16:30:57,800 INFO sqlalchemy.engine.Engine [cached since 1763s ago] (4,)
+INFO:     127.0.0.1:61572 - "POST /api/v1/client/projects/10/photos HTTP/1.1" 200 OK
+2026-03-25 16:30:57,803 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:31:19,000 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:31:19,008 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:31:19,012 INFO sqlalchemy.engine.Engine [cached since 5013s ago] (5,)
+2026-03-25 16:31:19,017 INFO sqlalchemy.engine.Engine SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:31:19,018 INFO sqlalchemy.engine.Engine [cached since 1786s ago] (10,)
+2026-03-25 16:31:21,896 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+2026-03-25 16:31:21,898 INFO sqlalchemy.engine.Engine [cached since 1788s ago] (10,)
+2026-03-25 16:31:21,900 INFO sqlalchemy.engine.Engine INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+2026-03-25 16:31:21,901 INFO sqlalchemy.engine.Engine [cached since 1788s ago] (10, 'uploads\\b5dd2ed5-d69a-4951-85d3-9c92bc6e00a7.webp', 2)
+2026-03-25 16:31:21,906 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:31:21,927 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:31:21,930 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+2026-03-25 16:31:21,931 INFO sqlalchemy.engine.Engine [cached since 1788s ago] (5,)
+INFO:     127.0.0.1:65227 - "POST /api/v1/client/projects/10/photos HTTP/1.1" 200 OK
+2026-03-25 16:31:21,935 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:31:32,916 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:31:32,919 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:31:32,920 INFO sqlalchemy.engine.Engine [cached since 5027s ago] (5,)
+2026-03-25 16:31:32,924 INFO sqlalchemy.engine.Engine SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:31:32,925 INFO sqlalchemy.engine.Engine [cached since 1800s ago] (10,)
+2026-03-25 16:31:36,399 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+2026-03-25 16:31:36,405 INFO sqlalchemy.engine.Engine [cached since 1802s ago] (10,)
+2026-03-25 16:31:36,407 INFO sqlalchemy.engine.Engine INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+2026-03-25 16:31:36,410 INFO sqlalchemy.engine.Engine [cached since 1802s ago] (10, 'uploads\\51f438ef-9362-40fc-a032-a70b5b2db3a5.webp', 3)
+2026-03-25 16:31:36,413 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:31:36,432 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:31:36,437 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+2026-03-25 16:31:36,438 INFO sqlalchemy.engine.Engine [cached since 1802s ago] (6,)
+INFO:     127.0.0.1:62594 - "POST /api/v1/client/projects/10/photos HTTP/1.1" 200 OK
+2026-03-25 16:31:36,442 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:31:46,803 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:31:46,804 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:31:46,805 INFO sqlalchemy.engine.Engine [cached since 5041s ago] (5,)
+2026-03-25 16:31:46,808 INFO sqlalchemy.engine.Engine SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:31:46,809 INFO sqlalchemy.engine.Engine [cached since 1814s ago] (10,)
+2026-03-25 16:31:49,996 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+2026-03-25 16:31:50,001 INFO sqlalchemy.engine.Engine [cached since 1816s ago] (10,)
+2026-03-25 16:31:50,004 INFO sqlalchemy.engine.Engine INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+2026-03-25 16:31:50,006 INFO sqlalchemy.engine.Engine [cached since 1816s ago] (10, 'uploads\\19a6769c-1a94-4f67-9da0-683613a1a2c1.webp', 4)
+2026-03-25 16:31:50,009 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:31:50,032 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:31:50,037 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+2026-03-25 16:31:50,038 INFO sqlalchemy.engine.Engine [cached since 1816s ago] (7,)
+INFO:     127.0.0.1:52673 - "POST /api/v1/client/projects/10/photos HTTP/1.1" 200 OK
+2026-03-25 16:31:50,041 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55233 - "GET /uploads/b5dd2ed5-d69a-4951-85d3-9c92bc6e00a7.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52385 - "GET /uploads/51f438ef-9362-40fc-a032-a70b5b2db3a5.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50047 - "GET /uploads/19a6769c-1a94-4f67-9da0-683613a1a2c1.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58076 - "GET /uploads/a6cad77d-9b94-4083-8e62-f2cfcd814bba.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52644 - "GET /uploads/1c8d77ec-ccb1-4616-bb72-ea26d2c667aa.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53823 - "OPTIONS /api/v1/client/projects/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65140 - "OPTIONS /api/v1/client/shipping/zones HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58975 - "OPTIONS /api/v1/client/shipping/zones HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63750 - "OPTIONS /api/v1/client/projects/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53823 - "GET /api/v1/client/projects/10 HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:65140 - "GET /api/v1/client/shipping/zones HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53823 - "GET /api/v1/client/projects/10 HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:65140 - "GET /api/v1/client/shipping/zones HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52318 - "GET /api/v1/client/projects/10 HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:52318 - "GET /api/v1/client/shipping/zones HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52318 - "GET /api/v1/client/projects/10 HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:52318 - "GET /api/v1/client/shipping/zones HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52318 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:44:55,070 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:44:55,087 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:44:55,091 INFO sqlalchemy.engine.Engine [cached since 5829s ago] (5,)
+INFO:     127.0.0.1:52318 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:44:55,116 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:44:55,136 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:44:55,173 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:44:55,174 INFO sqlalchemy.engine.Engine [cached since 5830s ago] (5,)
+INFO:     127.0.0.1:52318 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:44:55,209 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:56944 - "OPTIONS /api/v1/client/categories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51121 - "OPTIONS /api/v1/client/categories HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:45:02,854 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:45:02,870 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:45:02,872 INFO sqlalchemy.engine.Engine [cached since 5837s ago] (5,)
+DEBUG: appel GET /client/categories
+2026-03-25 16:45:02,924 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+INFO:     127.0.0.1:56944 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:45:02,926 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:45:02,931 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-03-25 16:45:02,935 INFO sqlalchemy.engine.Engine [cached since 7573s ago] ()
+INFO:     127.0.0.1:65317 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:45:02,948 INFO sqlalchemy.engine.Engine ROLLBACK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:45:02,972 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:45:03,007 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:45:03,009 INFO sqlalchemy.engine.Engine [cached since 5837s ago] (5,)
+DEBUG: appel GET /client/categories
+2026-03-25 16:45:03,074 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+INFO:     127.0.0.1:56944 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:45:03,079 INFO sqlalchemy.engine.Engine SELECT category.id, category.name, category.description, category.is_active 
+FROM category
+2026-03-25 16:45:03,082 INFO sqlalchemy.engine.Engine [cached since 7573s ago] ()
+INFO:     127.0.0.1:65317 - "GET /api/v1/client/categories HTTP/1.1" 200 OK
+2026-03-25 16:45:03,088 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-03-25 16:45:03,081 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:65317 - "OPTIONS /api/v1/client/products?category_id=2 HTTP/1.1" 200 OK
+2026-03-25 16:45:04,924 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:45:04,925 INFO sqlalchemy.engine.Engine SELECT frame.name, frame.description, frame.price, frame.slots_count, frame.stock_quantity, frame.is_active, frame.dimensions, frame.materials, frame.created_at, frame.id, frame.category_id 
+FROM frame 
+WHERE frame.category_id = ?
+2026-03-25 16:45:04,927 INFO sqlalchemy.engine.Engine [cached since 7573s ago] (2,)
+2026-03-25 16:45:04,935 INFO sqlalchemy.engine.Engine SELECT frameimage.id AS frameimage_id, frameimage.frame_id AS frameimage_frame_id, frameimage.url AS frameimage_url, frameimage.is_placeholder AS frameimage_is_placeholder 
+FROM frameimage 
+WHERE ? = frameimage.frame_id
+2026-03-25 16:45:04,938 INFO sqlalchemy.engine.Engine [cached since 7573s ago] (2,)
+INFO:     127.0.0.1:65317 - "GET /api/v1/client/products?category_id=2 HTTP/1.1" 200 OK
+2026-03-25 16:45:04,942 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:65317 - "OPTIONS /api/v1/client/projects HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:45:05,973 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:45:05,974 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:45:05,975 INFO sqlalchemy.engine.Engine [cached since 5840s ago] (5,)
+2026-03-25 16:45:05,986 INFO sqlalchemy.engine.Engine INSERT INTO project (user_id, frame_id, name, data, status, created_at) VALUES (?, ?, ?, ?, ?, ?)
+2026-03-25 16:45:05,987 INFO sqlalchemy.engine.Engine [cached since 5840s ago] (5, 2, 'Noir Mat - 25/03/2026', '{}', 'draft', '2026-03-25 15:45:05.985567')
+2026-03-25 16:45:06,003 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:45:06,024 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:45:06,027 INFO sqlalchemy.engine.Engine SELECT project.id, project.user_id, project.frame_id, project.name, project.data, project.status, project.created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:45:06,028 INFO sqlalchemy.engine.Engine [cached since 5840s ago] (11,)
+2026-03-25 16:45:06,031 INFO sqlalchemy.engine.Engine SELECT projectphoto.id AS projectphoto_id, projectphoto.project_id AS projectphoto_project_id, projectphoto.file_path AS projectphoto_file_path, projectphoto.position AS projectphoto_position 
+FROM projectphoto 
+WHERE ? = projectphoto.project_id
+2026-03-25 16:45:06,033 INFO sqlalchemy.engine.Engine [cached since 5840s ago] (11,)
+INFO:     127.0.0.1:56944 - "POST /api/v1/client/projects HTTP/1.1" 200 OK
+2026-03-25 16:45:06,036 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:49720 - "OPTIONS /api/v1/client/projects/11/photos HTTP/1.1" 200 OK
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:45:15,901 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:45:15,903 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:45:15,904 INFO sqlalchemy.engine.Engine [cached since 5850s ago] (5,)
+2026-03-25 16:45:15,907 INFO sqlalchemy.engine.Engine SELECT project.id AS project_id, project.user_id AS project_user_id, project.frame_id AS project_frame_id, project.name AS project_name, project.data AS project_data, project.status AS project_status, project.created_at AS project_created_at 
+FROM project 
+WHERE project.id = ?
+2026-03-25 16:45:15,908 INFO sqlalchemy.engine.Engine [cached since 2623s ago] (11,)
+2026-03-25 16:45:17,093 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.project_id = ?
+2026-03-25 16:45:17,095 INFO sqlalchemy.engine.Engine [cached since 2623s ago] (11,)
+2026-03-25 16:45:17,098 INFO sqlalchemy.engine.Engine INSERT INTO projectphoto (project_id, file_path, position) VALUES (?, ?, ?)
+2026-03-25 16:45:17,099 INFO sqlalchemy.engine.Engine [cached since 2623s ago] (11, 'uploads\\9fdf26e9-9c14-4f69-a3e5-08149020f9eb.webp', 0)
+2026-03-25 16:45:17,133 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-25 16:45:17,165 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:45:17,178 INFO sqlalchemy.engine.Engine SELECT projectphoto.id, projectphoto.project_id, projectphoto.file_path, projectphoto.position 
+FROM projectphoto 
+WHERE projectphoto.id = ?
+2026-03-25 16:45:17,179 INFO sqlalchemy.engine.Engine [cached since 2623s ago] (8,)
+INFO:     127.0.0.1:49720 - "POST /api/v1/client/projects/11/photos HTTP/1.1" 200 OK
+2026-03-25 16:45:17,183 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:63799 - "GET /uploads/9fdf26e9-9c14-4f69-a3e5-08149020f9eb.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55359 - "OPTIONS /api/v1/client/projects/11 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51972 - "OPTIONS /api/v1/client/projects/11 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55359 - "GET /api/v1/client/projects/11 HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:65396 - "GET /api/v1/client/shipping/zones HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55359 - "GET /api/v1/client/projects/11 HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:65396 - "GET /api/v1/client/shipping/zones HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58406 - "GET /api/v1/client/projects/11 HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:54966 - "GET /api/v1/client/shipping/zones HTTP/1.1" 404 Not Found
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:50:39,429 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+INFO:     127.0.0.1:58406 - "GET /api/v1/client/projects/11 HTTP/1.1" 405 Method Not Allowed
+2026-03-25 16:50:39,432 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:50:39,433 INFO sqlalchemy.engine.Engine [cached since 6174s ago] (5,)
+INFO:     127.0.0.1:52731 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:50:39,461 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:54966 - "GET /api/v1/client/shipping/zones HTTP/1.1" 404 Not Found
+Validating token: eyJhbGciOi...
+Decoding token with key start: supe
+2026-03-25 16:50:39,489 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-25 16:50:39,491 INFO sqlalchemy.engine.Engine SELECT user.email AS user_email, user.full_name AS user_full_name, user.phone_number AS user_phone_number, user.unique_code AS user_unique_code, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.role AS user_role, user.created_at AS user_created_at, user.id AS user_id, user.hashed_password AS user_hashed_password 
+FROM user 
+WHERE user.id = ?
+2026-03-25 16:50:39,493 INFO sqlalchemy.engine.Engine [cached since 6174s ago] (5,)
+INFO:     127.0.0.1:52731 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-03-25 16:50:39,502 INFO sqlalchemy.engine.Engine ROLLBACK
